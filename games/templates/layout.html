@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/x-icon" href="/static/favicon-32x32.png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <input type="checkbox" id="check1">
+    <label for="check1">
+        <i class ="fa fa-bars" id = "button"> </i>
+        <i class ="fa fa-times" id = "cancel"> </i>
+    </label>
+    <div class="sidebar">
+        <header>Game Library</header>
+        <ul>
+            <li><a href="{{ url_for('home_bp.browse_home') }}">Home</a></li>
+            <li><a href="{{ url_for('games_bp.browse_games') }}">Games</a></li>
+            <li><a href="{{ url_for('authentication_bp.logout') }}">Sign-out</a></li>
+            <li><a href="{{ url_for('wishlist_bp.view_wishlist') }}">Wishlist</a></li>
+            <li><a href="{{ url_for('profile_bp.get_profile') }}">Profile</a></li>
+        </ul>
+    </div>
+
+    <div class="frontbar">
+        <nav>
+            <input type="checkbox" id="check2">
+            <label for="check2">
+                <i class ="fa fa-angle-down" id="button2"></i>
+                <i class ="fa fa-angle-up" id="cancel2"></i>
+            </label>
+            <label class="logo">Game<span>Lab</span><p class="fa fa-copyright">rpro506|skri486|dpat356</p></label>
+            <ul>
+                <li><a class="active" href="{{ url_for('authentication_bp.login') }}">Login</a></li>
+                <li><a class="active" href="{{ url_for('authentication_bp.register') }}">Sign-Up</a></li>
+                <li>
+                    <form action="{{ url_for('games_bp.browse_games') }}" method="get">
+                        <input type="search" id="query" name="query" placeholder="Search...">
+
+                        <select id="search_option" name="search_option">
+                            <option value="title">Title</option>
+                            <option value="publisher">Publisher</option>
+                        </select>
+                        <input type="submit" value="Search">
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</body>
+</html>

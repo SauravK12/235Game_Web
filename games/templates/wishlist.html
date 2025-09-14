@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="containerwish">
+    <div class = "first1">
+        <div class = "text1">
+            <h1>Wishlist</h1>
+        </div>
+        <br>
+
+        {% if 'username' in session %}
+            <ul>
+                {% for game in wishlist %}
+                    <li>
+                        <div class= "wishtitle">
+                            {{ game.title }}
+                        </div>
+                        <br>
+                        <div class = "wishimg">
+                            <img src="{{ game.image_url }}">
+                        </div>
+                        <form method="POST" action="{{ url_for('wishlist_bp.view_wishlist') }}" class="d-inline">
+                            {{ remove_game_form.csrf_token }}
+                            <input type="hidden" name="game_id" value="{{ game.game_id }}">
+                            <br>
+                            <button type="submit" class="bunbun">Remove</button>
+                            <br>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+            {{ remove_game_form.hidden_tag() }}
+        {% else %}
+            <p>Please log in/sign-up to add games to your wishlist.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

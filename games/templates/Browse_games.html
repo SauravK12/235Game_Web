@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class = "side-genre">
+    <form action="{{ url_for('games_bp.browse_games') }}" method="get">
+
+        <select name="genre">
+            <option value="">--Select Genre--</option>
+            <option value="Action">Action</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Animation & Modeling">Animation & Modeling</option>
+            <option value="Audio Production">Audio Production</option>
+            <option value="Casual">Casual</option>
+            <option value="Design & Illustration">Design & Illustration</option>
+            <option value="Early Access">Early Access</option>
+            <option value="Education">Education</option>
+            <option value="Free To Play">Free To Play</option>
+            <option value="Game Development">Game Development</option>
+            <option value="Gore">Gore</option>
+            <option value="Indie">Indie</option>
+            <option value="Massively Multiplayer">Massively Multiplayer</option>
+            <option value="Photo Editing">Photo Editing</option>
+            <option value="RPG">RPG</option>
+            <option value="Racing">Racing</option>
+            <option value="Simulation">Simulation</option>
+            <option value="Software Training">Software Training</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Video Production">Video Production</option>
+            <option value="Violent">Violent</option>
+            <option value="Web Publishing">Web Publishing</option>
+        </select>
+        <input type="submit" value="Search">
+    </form>
+</div>
+<div class="game-list">
+    <h1>{{ heading }}</h1>
+    <p class="total-games">Total number of games: {{ num_games }}</p>
+
+    <table class="item-list">
+        <thead>
+            <tr>
+                <th class="sort-header">Games</th>
+                <th class="sort-header"><a href="{{ url_for('games_bp.browse_games') }}" class="sort-link white-text">Title</a></th>
+                <th class="sort-header"><a href="{{ url_for('games_bp.browse_games', order='Release Date') }}" class="sort-link white-text"> Sort Release Date</a></th>
+                <th class="sort-header"><a href="{{ url_for('games_bp.browse_games',order='Price') }}" class="sort-link white-text">Sort Price</a></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for game in games %}
+            <tr>
+                <td class="game-details">
+                    <img class="img-fluid rounded-xl" src="{{ game.image_url }}" alt="">
+                </td>
+                <td>
+                    <a href="{{ url_for('Games_bp.game_details', game_id=game.game_id) }}" class="white-text">{{ game.title }}</a>
+                </td>
+                <td>
+                    <div class="release-date">{{ game.date }}</div>
+                </td>
+                <td>
+                    <div class="game-price">${{ game.price }} USD</div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+
+    <div class="pagination">
+        {% if num_pages > 1 %}
+        {% if prev_page_url %}
+        <a href="{{ prev_page_url }}" class="prev">Previous</a>
+        {% else %}
+        <a href="{{ url_for('games_bp.browse_games', page=num_pages,order=order) }}" class="prev">Previous</a>
+        {% endif %}
+        {% for page_num in range(1, num_pages + 1) %}
+            {% if page_num == current_page %}
+                <a href="{{ url_for('games_bp.browse_games', page=page_num,order=order) }}" class="page current">{{ page_num }}</a>
+            {% else %}
+                <a href="{{ url_for('games_bp.browse_games', page=page_num,order=order) }}" class="page">{{ page_num }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if next_page_url %}
+        <a href="{{ next_page_url }}" class="next">Next</a>
+        {% else %}
+        <a href="{{ url_for('games_bp.browse_games', page=1,order=order) }}" class="next">Next</a>
+        {% endif %}
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

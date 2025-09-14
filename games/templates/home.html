@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class = "welcome">
+        {% if 'username' in session %}
+            <h2>Hello, {{ session['username'] }} Welcome to </h2>
+        {% else %}
+            <h2>Hello Welcome To </h2>
+        {% endif %}
+
+        <div class = "wavy">
+            <h1>Game<span style ="--i:1">L</span><span style ="--i:2">a</span><span style ="--i:3">b</span></h1>
+        </div>
+
+    </div>
+
+
+    <div class = "sliderContainer">
+        <h1>Featured</h1>
+        <div class = "slider-wrapper">
+            <div class = "slider">
+                <img id = "slide-1" src = "static/CallOfDuty.jpg" alt = "CallOfDuty image"/>
+                <img id = "slide-2" src = "static/Pokemon.jpg" alt = "CallOfDuty image"/>
+                <img id = "slide-3" src = "static/Diablo.jpg" alt = "CallOfDuty image"/>
+                <img id = "slide-4" src = "static/Fortnite.jpg" alt = "CallOfDuty image"/>
+                <img id = "slide-5" src = "static/Dota2.jpg" alt = "CallOfDuty image"/>
+                <img id = "slide-6" src = "static/LoL.webp" alt = "CallOfDuty image"/>
+            </div>
+        </div>
+
+        <div class = "sliderNav">
+            <a href-"#slide-1"></a>
+            <a href-"#slide-2"></a>
+            <a href-"#slide-3"></a>
+            <a href-"#slide-4"></a>
+            <a href-"#slide-5"></a>
+            <a href-"#slide-6"></a>
+        </div>
+    </div>
+
+    <div class ="Description">
+
+        <p>Our game library allows you to brows through a collection of games in our library. Allowing you to filter through different informations such as title, genre, and publisher.
+            Search any games using our search bar and you'll find any game you wish!
+        </p>
+        <h2><span style="--i:1">↓</span></h2>
+        <h2><span style="--i:2">↓</span></h2>
+        <h2><span style="--i:3">↓</span></h2>
+
+        <h1><a href="{{ url_for('games_bp.browse_games') }}">Begin your Search!</a></h1>
+
+    </div>
+
+{% endblock %}

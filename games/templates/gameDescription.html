@@ -1,0 +1,123 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<div class="gameDescrption-container">
+
+    <div class ="screenshot-slider-container">
+        <div class ="screenshot-slider-wrapper">
+            <div class ="screenshot-slider">
+                <img id = "ss1" src="{{ game.pic1 }}" alt="" />
+                <img id = "ss2" src="{{ game.pic2 }}" alt="" />
+            </div>
+        </div>
+      </div>
+    
+      <div class = "screenshot-sliderNav">
+        <a href-"#ss1"></a>
+        <a href-"#ss2"></a>
+      </div>
+
+  <div class="flex flex-col md:flex-row my-8 mx-16">
+    <!-- Game Details and Header Image Section -->
+    <div class="md:w-2/3 p-8">
+      <div class="game-details-container">
+        <div class="game-grid">
+          <!-- Game Details -->
+            <div class="game-details-wrapper">
+                
+              <h2 class="font-bold text-4xl text-primary mb-2">{{ game.title }}</h2>
+              <img class=" game-image" src="{{ game.image_url }}" alt="{{ game.title }}" />
+
+              <div class="game-details"> 
+                <h3 class="font-bold italic text-2xl text-primary mb-2">{{ game.release_date }}</h3>
+                <p class="text-lg text-primary mb-4">Published by {{ game.publisher.publisher_name }}</p>
+                <p class="text-lg text-primary mb-4">Buy for ${{ game.price }}</p>
+                <p class="text-lg text-primary mb-4 white-text" >Game Site: <a href="{{ game.website_url }}">{{ game.website_url }}</a></p>
+                {% for genre in genres %}
+                    <p class="text-lg text-primary mb-4">Genre: {{ genre.genre_name }}</p>
+                {% endfor %}
+              </div>
+              
+          </div>
+
+          <div class="game-description">
+            <!--  game description content  -->
+              <div class="game-description-container bg-secondary/30 rounded-xl backdrop-blur-lg drop-shadow-xl">
+                  <p class="text-lg text-primary">{{ game.description }}</p>
+              </div>
+          </div>
+
+        </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class = "review-title">
+    <h2>Add A Review</h2>
+</div>
+
+
+<div class = "reviews-container">
+    <div class = 'review-wrapper'>
+        {% if "username"  in session %}
+            <!-- Form for review and rating when the user is logged in -->
+            <form method="POST" action="{{ url_for('Games_bp.game_details', game_id=game.game_id) }}">
+                {{ review_form.hidden_tag() }}
+                {{review_form.csrf_token}}
+
+                <div class="form-group-text">
+                    <label for="review">Review:</label>
+                    {{ review_form.review(class="form-control", id="review", rows="4", placeholder="Write your review here", required=true) }}
+                </div>
+
+                <!-- Rating input -->
+                <div class="form-group-rating">
+                    <label for="rating">Rating (0-5):</label>
+                    {{ review_form.rating(class="form-control", id="rating", min=0, max=5, required=true) }}
+                </div>
+
+                <!-- Review text area -->
+
+
+                <button type="submit" class="reviews-submission-button">Submit Review</button>
+            </form>
+            <form method="POST" action="{{ url_for('Games_bp.game_details', game_id=game.game_id) }}">
+                {{ wishlist_form.hidden_tag() }}
+                {{ wishlist_form.csrf_token }}
+                <button type="submit" class="wishlist-button">Add To Wishlist</button>
+            </form>
+        {% else %}
+            <p style="color: white;">Please log in to write a review or add the game to your wishlist.</p>
+        {% endif %}
+        </div>
+</div>
+
+<div class = "reviews-title2">
+    <h2>Reviews</h2>
+    <strong> Average Rating: {{ average_rating }}</strong>
+</div>
+
+<div class = "written-reviews-container">
+    <div class = "written-reviews-wrapper">
+        <ul>
+            {% for review in game.reviews %}
+                <li>
+                    <strong>Username:</strong> {{ review.user.username }}<br>
+                    <strong>Rating:</strong> {{ review.rating }}<br>
+                    <strong>Comment:</strong> {{ review.comment }}<br>
+                    <Strong>time of comment:</Strong>{{ review.timestamp }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endblock %}
+
+
+

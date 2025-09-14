@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="first1">
+    <img src = "/static/icon.png" alt = "icon" id = "iconimg" /> 
+    <br>
+    <div class = "text2">
+        <h1>{{ session['username'] }} Profile History</h1>
+    </div>
+    <div class = "subheader">
+        <h3>Wishlist</h3>
+    </div>
+    <div class = "bulletlist">
+        <ul>
+            {% for game in wishlist %}
+                <li>{{ game.title }} was added to wishlist</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <br>
+    <br>
+
+    <div class = "subheader">
+        <h3>Reviews</h3>
+    </div>
+    <div class = "bulletlist">
+        <ul>
+            {% for review in user.reviews %}
+                <strong>Title </strong>{{ review.game.title }}<br>
+                <strong>Rating:</strong> {{ review.rating }}<br>
+                <strong>Comment:</strong> {{ review.comment }}<br>
+                <Strong>time of comment</Strong>{{ review.timestamp }}
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endblock %}

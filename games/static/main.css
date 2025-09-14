@@ -1,0 +1,932 @@
+body{
+    font-family: 'Roboto Condensed', sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #153677, #4e085f);
+
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+}
+
+.sidebar {
+    position: fixed;
+    left: -250px;
+    width: 150px;
+    height: 100%;
+    background: #464866;
+    transition: all .4s ease;
+}
+
+.sidebar header{
+    font-size: 40px;
+    color: white;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    line-height: 50px;
+}
+
+.sidebar ul a{
+    display: block;
+    text-align: center;
+    height: 100%;
+    width: 100%;
+    line-height: 50px;
+    border-top: 2px solid black;
+    border-bottom: #AAABB8;
+    color: white;
+    box-sizing: border-box;
+    transition: .4s;
+}
+
+.sidebar ul li:hover a{
+    background: #29648a;
+    padding-left: 5px;
+}
+
+#check1 {
+    display: none;
+}
+
+label #button, label #cancel{
+    position: absolute;
+    cursor: pointer;
+    background: #464866;
+}
+
+label #button{
+    left: 20px;
+    top: 20px;
+    font-size: 25px;
+    color: white;
+    padding: 6px 12px;
+    transition: all .4s ease;
+}
+
+label #cancel{
+    z-index: 1111;
+    left: -150px;
+    top: 10px;
+    font-size: 15px;
+    color: white;
+    padding: 4px 9px;
+    transition: all 0.4s ease;
+}
+
+#check1:checked ~ .sidebar{
+    left: 0;
+}
+
+#check1:checked ~ label #button{
+    left: 140px;
+    font-size: 8px;
+    top: 33px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#check1:checked ~ label #cancel{
+    left: 110px;
+}
+
+.frontbar{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+    transition: all .4s ease;
+}
+
+.frontbar nav{
+    background-image: linear-gradient(to right, #464866, #25274d, #464866);
+    height: 80px;
+    width: 100%;
+}
+
+.frontbar p{
+    font-size: 7px;
+}
+
+.frontbar label{
+    transition: all .4s ease;
+}
+
+label.logo{
+    color: white;
+    font-size: 40px;
+    line-height: 80px;
+    padding-left: 80px;
+    font-weight: bold;
+}
+
+label.logo span{
+    color: aqua;
+}
+
+.frontbar ul{
+    float: right;
+    margin-right: 20px;
+}
+
+.frontbar nav label p{
+    font-size: 10px;
+}
+
+.frontbar ul li{
+    display: inline-block;
+    line-height: 80px;
+    margin: 0 5px;
+    margin-left: 40px;
+}
+
+.frontbar ul li a{
+    color: white;
+    font-size: 20px;
+    padding: 7px 13px;
+    border-radius: 3px;
+}
+
+.active,a:hover{
+    background: #29648a;
+    transition: .4s;
+}
+
+.frontbar input{
+    margin-left: 40px;
+    font-size: 20px;
+    border-radius: 5px;
+}
+
+#check1:checked ~ .frontbar label{
+    padding-left: 80px;
+}
+
+label #button2, label #cancel2{
+    position: block;
+    cursor: pointer;
+}
+
+.frontbar #check2{
+    display: none;
+}
+
+.frontbar label #button2, .frontbar label #cancel2{
+    cursor: pointer;
+}
+
+.frontbar label #button2{
+    font-size: 30px;
+    color: white;
+    float: right;
+    line-height: 80px;
+    margin-right: 40px;
+    display: none;
+}
+
+.frontbar label #cancel2{
+    font-size: 30px;
+    color: white;
+    float: right;
+    line-height: 80px;
+    margin-right: 40px;
+    display: none;
+}
+
+.submitBTN{
+    font-size: 20px;
+    border-radius: 7px;
+}
+
+@media screen and (max-width: 980px) {
+    label.logo{
+        font-size: 38px;
+    }
+
+    .frontbar ul li a{
+        font-size: 18px;
+    }
+
+}
+
+@media screen and (max-width: 1040px) {
+    .frontbar ul li a{
+        font-size: 16px;
+    }
+
+    label.logo{
+        font-size: 36px;
+    }
+}
+
+
+@media screen and (max-width: 960px) {
+    .frontbar ul li a{
+        font-size: 14px;
+    }
+
+    label.logo{
+        font-size: 30px;
+    }
+}
+
+@media screen and (max-width: 880px) {
+
+    .sidebar{
+        width: 75px;
+    }
+
+    .sidebar header{
+        font-size: 25px;
+    }
+
+    label #button{
+        font-size: 25px;
+    }
+
+    #check1:checked ~ label #cancel{
+        left: 40px;
+    }
+
+    .frontbar label #button2{
+        display: block;
+    }
+
+    label.logo{
+        padding-left: 80px;
+    }
+
+    #check1:checked ~ .frontbar label{
+        padding-left: 48px;
+    }
+
+    #check1:checked ~ label #button{
+        top: 30px;
+        left: 80px;
+        font-size: 3px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .frontbar nav ul{
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        padding: 0;
+        margin: 0;
+        background: #121329;
+        top: 80px;
+        right: -200%;
+        transition: all .4s;
+    }
+
+    .frontbar nav ul li{
+        display: block;
+    }
+
+    .frontbar nav ul li a{
+        font-size: 20px;
+    }
+
+    .frontbar nav ul li a:hover,a.active{
+        background: none;
+        color: #29648a;
+    }
+
+    .frontbar ul input{
+        display: none;
+    }
+
+    #check2:checked ~ ul{
+        right: 0;
+    }
+
+    .submitBTN{
+        display: none;
+    }
+
+    #check2:checked ~ label #button2{
+        display: none;
+    }
+
+    #check2:checked ~ label #cancel2{
+        display: block;
+    }
+
+    #check2:checked ~ .sidebar{
+        left: -250px;
+    }
+
+    #check1:checked ~ .mainBlock{
+        left: 85px;
+    }
+
+    .sliderContainer{
+        display: none;
+    }
+
+    .welcome{
+        padding-left: 20px;
+    }
+
+    #check1:checked ~ .welcome{
+        padding-left: 4rem;
+    }
+
+}
+
+
+/* Home design starts here */
+
+.welcome{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 3rem auto;
+    align-items: center;
+}
+
+.welcome h2{
+    position: absolute;
+    color: white;
+}
+
+
+.wavy{
+    position: relative;
+    -webkit-box-reflect: below -20px linear-gradient(transparent, rgba(0,0,0,.2));
+    color: white;
+    top: 3rem;
+}
+
+.wavy span {
+    position: relative;
+    display: inline-block;
+    color: aqua;
+    animation: wavy 1s infinite;
+    animation-delay: calc(.1s * var(--i));
+}
+
+
+@keyframes wavy{
+    0%, 40%, 100%{
+        transform: translateY(0);
+    }
+    20%{
+        transform: translateY(-5px);
+    }
+}
+
+.sliderContainer{
+    padding: 2rem;
+}
+
+.sliderContainer h1{
+    position: flex;
+    text-align: right;
+    margin-right: 21.5rem;
+    margin-bottom: 0.5rem;
+    color: aqua;
+}
+
+.slider-wrapper{
+    float: right;
+    position: relative;
+    max-width: 50rem;
+    margin: 0 auto;
+    border: 0.5rem solid black;
+    border-radius: 0.5rem;
+    box-shadow: 0 1.5rem 3rem -0.75rem hsla(0, 0%, 0%, 0.25);
+    overflow-x: hidden;
+}
+
+.slider{
+    display: flex;
+    animation: slide 16s infinite;
+}
+
+@keyframes slide{
+    0%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(0);
+    }
+    30%{
+        transform: translateX(-100%);
+    }
+    50%{
+        transform: translateX(-100%);
+    }
+    55%{
+        transform: translateX(-200%);
+    }
+    75%{
+        transform: translateX(-200%);
+    }
+    80%{
+        transform: translateX(-300%);
+    }
+    100%{
+        transform: translateX(-300%);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+
+.slider img{
+    width: 100%;
+    scroll-snap-align: start;
+}
+
+.sliderNav{
+    display: flex;
+    column-gap: 1rem;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.Description{
+    position: flex;
+    margin: 5rem;
+    max-width: 50rem;
+    max-height: 15rem;
+    text-align: center;
+}
+
+.Description p{
+    font-size: 20px;
+    color: white;
+}
+
+.Description h2{
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+
+.Description h1 a{
+    padding: 0.5rem;
+    border-radius: 0.3rem;
+    background-color: #121329;
+    color: aqua;
+}
+
+/* Home Design ends here*/
+
+.side-genre{
+    float: left;
+    width: 15%;
+    margin-top: 15rem;
+    margin-left: 5rem;
+    line-height: 2.5rem;
+}
+
+.side-genre select{
+    background-color: #464866;
+    color: white;
+    border-color: #464866;
+    border-radius: 2rem;
+    font-size: 1.2rem;
+    outline: none;
+    padding: 0.25rem;
+}
+
+.side-genre input{
+    background: linear-gradient(120deg, #4e085f, #0f337a);
+    border-color: cyan;
+    border-radius: 1rem;
+    font-size: 1rem;
+    padding: 0.25rem;
+    color: white;
+}
+
+.genreSidebar{
+    margin: 2rem;
+    float: left;
+}
+
+.genreSidebar h4{
+    margin-bottom: 1rem;
+}
+
+.genreSidebar ul li a{
+    font-size: 1rem;
+}
+
+@media screen and (max-width: 1150px){
+    .genreSidebar{
+        display: none;
+    }
+}
+
+.game-list {
+    margin: 40px;
+    color: white; /* Set text color to white */
+}
+
+.game-list h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    text-align: center; /* Center align the heading */
+}
+
+.game-list .total-games {
+    font-size: 30px;
+    color: white;
+    margin-bottom: 20px;
+    text-align: center; /* Center align the paragraph */
+}
+
+.item-list {
+    float: right;
+    width: 80%;
+    border-collapse: collapse;
+}
+
+
+.item-list th,
+.item-list td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    color: white; /* Set text color to white */
+    font-size: x-large;
+}
+
+.item-list th {
+    text-align: left; /* Center align table header */
+}
+.game-details img {
+    width: 150px; /* Set the desired width */
+    height: 100px; /* Auto-adjust height to maintain aspect ratio */
+    object-fit: contain; /* Maintain aspect ratio and fit within the specified dimensions */
+}
+
+.pagination {
+    float: right;
+    width: 80%;
+    margin-top: 20px;
+    text-align: center; /* Center align pagination */
+}
+
+.pagination a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid #007bff; /* Dark blue color for pagination */
+    border-radius: 3px;
+    margin-right: 5px;
+    color: white; /* Set text color to white */
+}
+
+.pagination a.page {
+    background-color: #007bff; /* Dark blue color for active page */
+}
+
+.pagination a.prev,
+.pagination a.next {
+    background-color: #464866;
+}
+
+.pagination a:hover {
+    background-color: aqua;
+}
+.white-text {
+    color: white;
+}
+
+/* Game description section */
+.gameDescrption-container{
+    margin: auto;
+    margin-top: 3rem;
+    width: 95%;
+    border: aqua solid;
+    border-radius: 2rem;
+    background: linear-gradient(160deg, #4e085f, #0f337a);
+}
+
+.game-details-container{
+    margin: 1rem;
+}
+
+.game-details-wrapper{
+    width: 30%;
+    margin: 1rem 0;
+}
+
+
+.game-details{
+    border: cyan solid;
+    border-radius: 1rem;
+    padding: 0.2rem 1rem;
+    color: white;
+}
+
+
+
+.game-details-container h2{
+    color: white;
+}
+
+.game-description{
+    color: #dff1ff;
+}
+
+/* start of screenshot slider */
+
+.screenshot-slider-container{
+    position: relative;
+    padding: 1rem;
+}
+
+.screenshot-slider-wrapper{
+    float: right;
+    position: relative;
+    max-width: 40rem;
+    margin: 0 auto;
+    border: 0.5rem solid black;
+    border-radius: 0.5rem;
+    box-shadow: 0 1.5rem 3rem -0.75rem hsla(0, 0%, 0%, 0.25);
+    overflow-x: hidden;
+}
+
+.screenshot-slider{
+    display: flex;
+    animation: screenshotSlide 15s infinite;
+}
+
+@keyframes screenshotSlide{
+    0%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(0);
+    }
+    50%{
+        transform: translateX(-100%);
+    }
+    75%{
+        transform: translateX(-100%);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+
+.screenshot-slider img{
+    width: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+.screenshot-sliderNav{
+    display: flex;
+    column-gap: 1rem;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+/* end of screenshot slider */
+
+/* start of reviews for game descrition */
+
+.review-title{
+    margin: 2rem auto;
+    width: fit-content;
+    color: white;
+}
+
+.reviews-container{
+    margin: auto;
+    margin-left: 3rem;
+    width: 95%;
+    border: rgb(0, 196, 196) solid;
+    border-radius: 2rem;
+    background: linear-gradient(200deg, #4e085f, #0f337a);
+}
+
+.review-wrapper{
+    margin: 0.5rem 1rem;
+}
+
+.form-group-rating{
+    font-size: 1.5rem;
+    color: white;
+}
+
+.form-group-rating input{
+    font-size: 1.3rem;
+}
+
+.form-group-text label{
+    font-size: 1.5rem;
+    color: white;
+}
+
+.form-group-text textarea{
+    width: 100%;
+    outline: none;
+}
+
+.reviews-submission-button{
+    float: right;
+    padding: 0.2rem;
+    background: linear-gradient(120deg, #4e085f, #0f337a);
+    color: white;
+    border: cyan solid 0.125rem;
+    border-radius: 1rem;
+}
+
+.wishlist-button{
+    margin-top: 0.1rem;
+    padding: 0.25rem;
+    background: linear-gradient(120deg, #4e085f, #0f337a);
+    color: white;
+    border: cyan solid 0.125rem;
+    border-radius: 1rem;
+}
+
+.reviews-title2{
+    margin: 2rem auto;
+    width: fit-content;
+    color: white;
+}
+
+.written-reviews-container{
+    margin: auto;
+    margin-left: 3rem;
+    width: 95%;
+    border: rgb(0, 196, 196) solid;
+    border-radius: 2rem;
+    background: linear-gradient(200deg, #4e085f, #0f337a);
+}
+
+.written-reviews-wrapper{
+    margin: 0.5rem 1rem;
+}
+
+.written-reviews-wrapper ul li{
+    color: white;
+    line-height: 2rem;
+    font-size: 1.2rem;
+}
+
+/* end of game description */
+
+#suggestionDropdown {
+    position: absolute;
+    background: #fff;
+    width: 300px; /* Adjust as needed */
+    border: 1px solid #ccc;
+    z-index: 1000; /* To ensure it appears above other elements */
+}
+
+#suggestionList li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#suggestionList li:hover {
+    background: #eee;
+}
+
+
+/* css for wishlist */
+
+.containerwish{
+    width: 100%;
+    min-height: 100vh;
+}
+
+.first1{
+    width: 100%;
+    max-width: 540px;
+    background: linear-gradient(190deg, #153677, #4e085f);
+    border: cyan solid;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+    position: center;
+    color: white;
+}
+
+.text1 {
+    text-align: left;
+    color: white;
+}
+
+
+.wishtitle {
+    font-size: 20px;
+    text-align: center;
+    color: white;
+}
+
+
+
+.bunbun {
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #6745ff;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 20px;
+    text-align: center;
+     
+}
+
+.wishimg {
+    text-align: center;
+}
+
+
+/* css for profile history */
+
+.text2{
+    text-align: center;
+}
+
+.subheader{
+    text-align: left;
+    font-size: 18px;
+}
+
+
+#iconimg {
+    float: left;
+    width: 50px;
+    
+}
+
+/* css for login/sign-up page */
+
+.login-formwrapper{
+    margin: auto;
+    margin-top: 10rem;
+    width: 20%;
+    line-height: 5rem;
+    padding: 5rem;
+    background: linear-gradient(160deg, #4e085f, #0f337a);
+    border: aqua solid;
+    border-radius: 3rem;
+}
+
+.login-title{
+    margin: auto;
+    width: 100%;
+    color: white;
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.form-field{
+    line-height: 1.5rem;
+    color: #afafaf;
+}
+
+.form-field label{
+    font-size: 17px;
+}
+
+.form-field input{
+    background-color: #464866;
+    font-size: 15px;
+    width: 100%;
+    color: white;
+    border-radius: 2px;
+    border: 1px solid #464866;
+    outline: none;
+    line-height: 2rem;
+}
+
+#submit{
+    position: relative;
+    background: linear-gradient(30deg, #4e085f, #0f337a);
+    border-radius: 2px;
+    border: none;
+    padding: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+}
